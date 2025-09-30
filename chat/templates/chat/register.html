@@ -1,0 +1,49 @@
+{% extends "chat/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="auth-hero"></div>
+<div class="auth-container">
+  <div class="auth-card">
+    <h2 class="auth-title">Yeni hesap oluştur ✨</h2>
+    <p class="auth-subtitle">Dakikalar içinde kaydol, profilini özelleştir ve sohbete başla.</p>
+
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+      <div class="errors">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="field">
+        <label>Kullanıcı adı</label>
+        {{ form.username }}
+        {% if form.username.errors %}<div class="errors">{{ form.username.errors }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label>E-posta</label>
+        {{ form.email }}
+        {% if form.email and form.email.errors %}<div class="errors">{{ form.email.errors }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label>Şifre</label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}<div class="errors">{{ form.password1.errors }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label>Şifre (tekrar)</label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}<div class="errors">{{ form.password2.errors }}</div>{% endif %}
+      </div>
+
+      <div class="auth-actions">
+        <button type="submit" class="btn primary">Kayıt Ol</button>
+        <a class="link" href="{% url 'login' %}">Hesabın var mı? Giriş yap</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

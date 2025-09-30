@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chat</title>
+  <link rel="stylesheet" href="{% static 'chat/style.css' %}">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="nav-link" href="{% url 'profile' %}">Profilim</a>
+  </nav>
+  <div class="chat-container">
+    <header class="chat-header">
+      <h2>AI Chat Agent</h2>
+    </header>
+
+    <main id="messages" class="chat-messages">
+      <!-- Mesajlar buraya JS ile eklenecek -->
+      <div class="message bot-message">
+        Merhaba! Size nasıl yardımcı olabilirim?
+      </div>
+    </main>
+
+    <form id="chatForm" class="chat-form">
+      <input 
+        id="messageInput" 
+        type="text" 
+        placeholder="Mesajınızı yazın..." 
+        autocomplete="off" 
+        required
+      />
+      <button type="submit">Gönder</button>
+    </form>
+  </div>
+
+  <script src="{% static 'chat/chat.js' %}"></script>
+</body>
+</html>

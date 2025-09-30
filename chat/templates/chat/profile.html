@@ -1,0 +1,67 @@
+{% extends "chat/base.html" %}
+
+{% block content %}
+<div class="container">
+  <div class="card profile-card">
+    <div class="profile-header">
+      <div class="avatar-wrap">
+        {% if user.avatar %}
+          <img class="avatar" src="{{ user.avatar.url }}" alt="{{ user.username }} avatar" />
+        {% else %}
+          <div class="avatar placeholder">{{ user.username|first|upper }}</div>
+        {% endif %}
+      </div>
+      <div>
+        <h2 class="title">Merhaba, {{ user.username }} 👋</h2>
+        <p class="subtitle">Profil bilgilerini aşağıdan güncelleyebilirsin.</p>
+      </div>
+    </div>
+
+    <form class="form-grid" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="form-col">
+        <label>Kullanıcı adı</label>
+        {{ form.username }}
+      </div>
+      <div class="form-col">
+        <label>E-posta</label>
+        {{ form.email }}
+      </div>
+      <div class="form-col">
+        <label>Ad</label>
+        {{ form.first_name }}
+      </div>
+      <div class="form-col">
+        <label>Soyad</label>
+        {{ form.last_name }}
+      </div>
+      <div class="form-col full">
+        <label>Hakkımda</label>
+        {{ form.bio }}
+      </div>
+      <div class="form-col">
+        <label>Avatar</label>
+        {{ form.avatar }}
+      </div>
+      <div class="form-col">
+        <label>Sevdiğin Renk</label>
+        {{ form.favorite_color }}
+      </div>
+      <div class="form-col">
+        <label>Sevdiğin Yemek</label>
+        {{ form.favorite_food }}
+      </div>
+      <div class="form-col">
+        <label>Sevdiğin Hayvan</label>
+        {{ form.favorite_animal }}
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">Kaydet</button>
+        <a class="btn" href="{% url 'chat_page' %}">Sohbete Dön</a>
+        <a class="btn danger" href="{% url 'logout' %}">Çıkış Yap</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

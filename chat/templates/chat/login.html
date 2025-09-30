@@ -1,0 +1,37 @@
+{% extends "chat/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="auth-hero"></div>
+<div class="auth-container">
+  <div class="auth-card">
+    <h2 class="auth-title">Tekrar hoş geldin 👋</h2>
+    <p class="auth-subtitle">Hesabına giriş yap ve sohbete kaldığın yerden devam et.</p>
+
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+      <div class="errors">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="field">
+        <label>Kullanıcı adı</label>
+        {{ form.username }}
+        {% if form.username.errors %}<div class="errors">{{ form.username.errors }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label>Şifre</label>
+        {{ form.password }}
+        {% if form.password.errors %}<div class="errors">{{ form.password.errors }}</div>{% endif %}
+      </div>
+
+      <div class="auth-actions">
+        <button type="submit" class="btn primary">Giriş Yap</button>
+        <a class="link" href="{% url 'register' %}">Hesabın yok mu? Kayıt ol</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
